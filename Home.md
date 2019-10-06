@@ -1,3 +1,4 @@
+**DEFINITION**
 Processing Unit (PU) is an electronic system within a computer that carries out instructions 
 of a program by performing the basic arithmetic, logic, controlling, and I/O operations 
 specified by instructions. Instruction-level parallelism is a measure of how many 
@@ -5,6 +6,7 @@ instructions in a computer can be executed simultaneously. The PU is contained o
 Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 
 
+**PU-RISCV ORGANIZATION**
 | Core                           | Instruction Memory          | Data Memory                 |
 | ------------------------------ | --------------------------- | --------------------------- |
 | riscv_core                     | riscv_imem_ctrl             | riscv_dmem_ctrl             |
@@ -26,10 +28,11 @@ Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 |...riscv_du                     |                             |                             |
 
 
+**RISC PIPELINE**
 | Typical    | Modified   | Module          |
 | ---------- | ---------- | --------------- |
 | FETCH      | FETCH      | riscv_if        |
-| ...        | PRE-DECODE | ...             |
+| ...        | PRE-DECODE | riscv_id        |
 | DECODE     | DECODE     | riscv_id        |
 | EXECUTE    | EXECUTE    | riscv_execution |
 | MEMORY     | MEMORY     | riscv_memory    |
