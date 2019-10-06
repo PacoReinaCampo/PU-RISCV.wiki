@@ -9,6 +9,14 @@ Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 
 **PU-RISCV ORGANIZATION**
 
+| Core                         | Module description              |
+| ---------------------------- | ------------------------------- |
+| riscv_pu                     | Processing Unit                 |
+|...riscv_core                 | Core                            |
+|...riscv_imem_ctrl            | Instruction Memory Access Block |
+|...riscv_dmem_ctrl            | Data Memory Access Block        |
+|...riscv_biu                  | Bus Interface Unit              |
+
 | Core                         | Module description                 |
 | ---------------------------- | ---------------------------------- |
 | riscv_core                   | Core                               |
