@@ -11,23 +11,22 @@ Processing Unit (PU) is an electronic system within a computer that carries out 
 | WRITE-BACK | WRITE-BACK |
 
 
-| Core                           | Instruction Memory           | Data Memory                  |
-| ------------------------------ | ---------------------------- | ---------------------------- |
-| riscv_pu                       |  riscv_imem_ctrl             |   riscv_dmem_ctrl            |
-|   riscv_core                   |    riscv_membuf              |     riscv_membuf             |
-|     riscv_if                   |      riscv_ram_queue         |       riscv_ram_queue        |
-|     riscv_id                   |    riscv_memmisaligned       |    riscv_memmisaligned       |
-|     riscv_execution            |    riscv_mmu                 |    riscv_mmu                 |
-|       riscv_alu                |    riscv_pmachk              |    riscv_pmachk              |
-|       riscv_lsu                |    riscv_pmpchk              |    riscv_pmpchk              |
-|       riscv_bu                 |    riscv_icache_core         |    riscv_dcache_core         |
-|       riscv_mul                |      riscv_ram_1rw           |      riscv_ram_1rw           |
-|       riscv_div                |        riscv_ram_1rw_generic |        riscv_ram_1rw_generic |
-|     riscv_memory               |    riscv_dext                |    riscv_dext                |
-|     riscv_wb                   |    riscv_ram_queue           |    riscv_mux                 |
-|     riscv_state                |    riscv_mux                 |                              |
-|     riscv_rf                   |                              |                              |
-|     riscv_bp                   |                              |                              |
-|       riscv_ram_1r1w           |                              |                              |
-|         riscv_ram_1r1w_generic |                              |                              |
-|     riscv_du                   |   riscv_biu                  |   riscv_biu                  |
+| Core                            | Instruction Memory           | Data Memory                  |
+| ------------------------------- | ---------------------------- | ---------------------------- |
+| riscv_core                      | riscv_imem_ctrl              | riscv_dmem_ctrl              |
+| => riscv_if                     | => riscv_membuf              | => riscv_membuf              |
+| => riscv_id                     | ===> riscv_ram_queue         | ===> riscv_ram_queue         |
+| => riscv_execution              | => riscv_memmisaligned       | => riscv_memmisaligned       |
+| ===> riscv_alu                  | => riscv_mmu                 | => riscv_mmu                 |
+| ===> riscv_lsu                  | => riscv_pmachk              | => riscv_pmachk              |
+| ===> riscv_bu                   | => riscv_pmpchk              | => riscv_pmpchk              |
+| ===> riscv_mul                  | => riscv_icache_core         | => riscv_dcache_core         |
+| ===> riscv_div                  | ===> riscv_ram_1rw           | ===> riscv_ram_1rw           |
+| => riscv_memory                 | =====> riscv_ram_1rw_generic | =====> riscv_ram_1rw_generic |
+| => riscv_wb                     | => riscv_dext                | => riscv_dext                |
+| => riscv_state                  | => riscv_ram_queue           | => riscv_mux                 |
+| => riscv_rf                     | => riscv_mux                 | riscv_biu                    |
+| => riscv_bp                     | riscv_biu                    |                              |
+| ===> riscv_ram_1r1w             |                              |                              |
+| =====> riscv_ram_1r1w_generic   |                              |                              |
+| => riscv_du                     |                              |                              |
