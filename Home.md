@@ -1,4 +1,4 @@
-**PU-RISCV ORGANIZATION**
+# PU-RISCV ORGANIZATION
 
 Processing Unit (PU) is an electronic system within a computer that carries out instructions of a program by performing the basic arithmetic, logic, controlling, and I/O operations specified by instructions. Instruction-level parallelism is a measure of how many instructions in a computer can be executed simultaneously. The PU is contained on a Single Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 
@@ -11,7 +11,7 @@ Processing Unit (PU) is an electronic system within a computer that carries out 
 |...riscv_biu                  | Bus Interface Unit              |
 
 
-**CORE-RISCV**
+## CORE-RISCV
 
 The CORE-RISCV is based on the Harvard architecture, which is a computer architecture with separate storage and signal pathways for instructions and data. A Harvard architecture machine has distinct code and data address spaces: instruction address zero is not the same as data address zero. Instruction address zero might identify a twenty-four-bit value, while data address zero might indicate an eight-bit byte that is not part of that twenty-four-bit value.
 
@@ -38,7 +38,31 @@ The CORE-RISCV is based on the Harvard architecture, which is a computer archite
 In a Harvard architecture, there is no need to make the two memories share characteristics. In particular, the word width, timing, implementation technology, and memory address structure can differ. In some systems, instructions for pre-programmed tasks can be stored in read-only memory while data memory generally requires read-write memory. In some systems, there is much more instruction memory than data memory so instruction addresses are wider than data addresses.
 
 
-**INSTRUCTION & DATA CACHE**
+### RISC PIPELINE
+
+In computer science, instruction pipelining is a technique for implementing instruction-level parallelism within a PU. Pipelining attempts to keep every part of the processor busy with some instruction by dividing incoming instructions into a series of sequential steps performed by different PUs with different parts of instructions processed in parallel. It allows faster PU throughput than would otherwise be possible at a given clock rate.
+
+| Typical    | Modified   | Module          |
+| ---------- | ---------- | --------------- |
+| FETCH      | FETCH      | riscv_if        |
+| ...        | PRE-DECODE | riscv_id        |
+| DECODE     | DECODE     | riscv_id        |
+| EXECUTE    | EXECUTE    | riscv_execution |
+| MEMORY     | MEMORY     | riscv_memory    |
+| WRITE-BACK | WRITE-BACK | riscv_wb        |
+
+- IF – Instruction Fetch Unit : Send out the PC and fetch the instruction from memory into the Instruction Register (IR); increment the PC to address the next sequential instruction. The IR is used to hold the next instruction that will be needed on subsequent clock cycles; likewise the register NPC is used to hold the next sequential PC.
+
+- ID – Instruction Decode Unit : Decode the instruction and access the register file to read the registers. This unit gets instruction from IF, and extracts opcode and operand from that instruction. It also retrieves register values if requested by the operation.
+
+- EX – Execution Unit : The ALU operates on the operands prepared in prior cycle, performing one functions depending on instruction type.
+
+- MEM – Memory Access Unit: Instructions active in this unit are loads, stores and branches.
+
+- WB – WriteBack Unit : Write the result into the register file, whether it comes from the memory system or from the ALU.
+
+
+## INSTRUCTION & DATA CACHE
 
 A PU cache is a hardware cache used by the PU to reduce the average cost (time or energy) to access instruction/data from the main memory. A cache is a smaller, faster memory, closer to a core, which stores copies of the data from frequently used main memory locations. Most CPUs have different independent caches, including instruction and data caches.
 
@@ -74,27 +98,3 @@ A PU cache is a hardware cache used by the PU to reduce the average cost (time o
 |...riscv_dext                | Data External Access Logic         |
 |...riscv_mux                 | Bus-Interface-Unit Mux             |
 | riscv_biu                   | Bus Interface Unit                 |
-
-
-**RISC PIPELINE**
-
-In computer science, instruction pipelining is a technique for implementing instruction-level parallelism within a PU. Pipelining attempts to keep every part of the processor busy with some instruction by dividing incoming instructions into a series of sequential steps performed by different PUs with different parts of instructions processed in parallel. It allows faster PU throughput than would otherwise be possible at a given clock rate.
-
-| Typical    | Modified   | Module          |
-| ---------- | ---------- | --------------- |
-| FETCH      | FETCH      | riscv_if        |
-| ...        | PRE-DECODE | riscv_id        |
-| DECODE     | DECODE     | riscv_id        |
-| EXECUTE    | EXECUTE    | riscv_execution |
-| MEMORY     | MEMORY     | riscv_memory    |
-| WRITE-BACK | WRITE-BACK | riscv_wb        |
-
-- IF – Instruction Fetch Unit : Send out the PC and fetch the instruction from memory into the Instruction Register (IR); increment the PC to address the next sequential instruction. The IR is used to hold the next instruction that will be needed on subsequent clock cycles; likewise the register NPC is used to hold the next sequential PC.
-
-- ID – Instruction Decode Unit : Decode the instruction and access the register file to read the registers. This unit gets instruction from IF, and extracts opcode and operand from that instruction. It also retrieves register values if requested by the operation.
-
-- EX – Execution Unit : The ALU operates on the operands prepared in prior cycle, performing one functions depending on instruction type.
-
-- MEM – Memory Access Unit: Instructions active in this unit are loads, stores and branches.
-
-- WB – WriteBack Unit : Write the result into the register file, whether it comes from the memory system or from the ALU.
