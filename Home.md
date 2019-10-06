@@ -9,25 +9,58 @@ Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 
 **PU-RISCV ORGANIZATION**
 
-| Core                           | Instruction Memory          | Data Memory                 |
-| ------------------------------ | --------------------------- | --------------------------- |
-| riscv_core                     | riscv_imem_ctrl             | riscv_dmem_ctrl             |
-|...riscv_if                     |...riscv_membuf              |...riscv_membuf              |
-|...riscv_id                     |.....riscv_ram_queue         |.....riscv_ram_queue         |
-|...riscv_execution              |...riscv_memmisaligned       |...riscv_memmisaligned       |
-|.....riscv_alu                  |...riscv_mmu                 |...riscv_mmu                 |
-|.....riscv_lsu                  |...riscv_pmachk              |...riscv_pmachk              |
-|.....riscv_bu                   |...riscv_pmpchk              |...riscv_pmpchk              |
-|.....riscv_mul                  |...riscv_icache_core         |...riscv_dcache_core         |
-|.....riscv_div                  |.....riscv_ram_1rw           |.....riscv_ram_1rw           |
-|...riscv_memory                 |.......riscv_ram_1rw_generic |.......riscv_ram_1rw_generic |
-|...riscv_wb                     |...riscv_dext                |...riscv_dext                |
-|...riscv_state                  |...riscv_ram_queue           |...riscv_mux                 |
-|...riscv_rf                     |...riscv_mux                 | riscv_biu                   |
-|...riscv_bp                     | riscv_biu                   |                             |
-|.....riscv_ram_1r1w             |                             |                             |
-|.......riscv_ram_1r1w_generic   |                             |                             |
-|...riscv_du                     |                             |                             |
+| Core                         | Module description                 |
+| ---------------------------- | ---------------------------------- |
+| riscv_core                   | Core                               |
+|...riscv_if                   | Instruction Fetch                  |
+|...riscv_id                   | Instruction Decoder                |
+|...riscv_execution            | Execution Unit                     |
+|.....riscv_alu                | Arithmetic & Logical Unit          |
+|.....riscv_lsu                | Load Store Unit                    |
+|.....riscv_bu                 | Branch Unit                        |
+|.....riscv_mul                | Multiplier Unit                    |
+|.....riscv_div                | Division Unit                      |
+|...riscv_memory               | Memory Unit                        |
+|...riscv_wb                   | Data Memory Access (Write Back)    |
+|...riscv_state                | State Unit                         |
+|...riscv_rf                   | Register File                      |
+|...riscv_bp                   | Correlating Branch Prediction Unit |
+|.....riscv_ram_1r1w           | RAM 1RW1                           |
+|.......riscv_ram_1r1w_generic | RAM 1RW1 Generic                   |
+|...riscv_du                   | Debug Unit                         |
+
+| Instruction Memory          | Module description                 |
+| --------------------------- | ---------------------------------- |
+| riscv_imem_ctrl             | Instruction Memory Access Block    |
+|...riscv_membuf              | Memory Access Buffer               |
+|.....riscv_ram_queue         | Fall-through Queue                 |
+|...riscv_memmisaligned       | Misalignment Check                 |
+|...riscv_mmu                 | Memory Management Unit             |
+|...riscv_pmachk              | Physical Memory Attributes Checker |
+|...riscv_pmpchk              | Physical Memory Protection Checker |
+|...riscv_icache_core         | Instruction Cache (Write Back)     |
+|.....riscv_ram_1rw           | RAM 1RW                            |
+|.......riscv_ram_1rw_generic | RAM 1RW Generic                    |
+|...riscv_dext                | Data External Access Logic         |
+|...riscv_ram_queue           | Fall-through Queue                 |
+|...riscv_mux                 | Bus-Interface-Unit Mux             |
+| riscv_biu                   | Bus Interface Unit                 |
+
+| Data Memory                 | Module description                 |
+| --------------------------- | ---------------------------------- |
+| riscv_dmem_ctrl             | Data Memory Access Block           |
+|...riscv_membuf              | Memory Access Buffer               |
+|.....riscv_ram_queue         | Fall-through Queue                 |
+|...riscv_memmisaligned       | Misalignment Check                 |
+|...riscv_mmu                 | Memory Management Unit             |
+|...riscv_pmachk              | Physical Memory Attributes Checker |
+|...riscv_pmpchk              | Physical Memory Protection Checker |
+|...riscv_dcache_core         | Data Cache (Write Back)            |
+|.....riscv_ram_1rw           | RAM 1RW                            |
+|.......riscv_ram_1rw_generic | RAM 1RW Generic                    |
+|...riscv_dext                | Data External Access Logic         |
+|...riscv_mux                 | Bus-Interface-Unit Mux             |
+| riscv_biu                   | Bus Interface Unit                 |
 
 
 **RISC PIPELINE**
