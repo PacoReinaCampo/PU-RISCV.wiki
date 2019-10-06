@@ -1,10 +1,6 @@
 **PU-RISCV ORGANIZATION**
 
-Processing Unit (PU) is an electronic system within a computer that carries out instructions 
-of a program by performing the basic arithmetic, logic, controlling, and I/O operations 
-specified by instructions. Instruction-level parallelism is a measure of how many 
-instructions in a computer can be executed simultaneously. The PU is contained on a Single 
-Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
+Processing Unit (PU) is an electronic system within a computer that carries out instructions of a program by performing the basic arithmetic, logic, controlling, and I/O operations specified by instructions. Instruction-level parallelism is a measure of how many instructions in a computer can be executed simultaneously. The PU is contained on a Single Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 
 | Processing Unit              | Module description              |
 | ---------------------------- | ------------------------------- |
@@ -15,19 +11,9 @@ Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 |...riscv_biu                  | Bus Interface Unit              |
 
 
-**RISCV CORE**
+**CORE-RISCV**
 
-The RISCV core is based on the Harvard architecture is a computer architecture with separate 
-storage and signal pathways for instructions and data. These early machines had data storage 
-entirely contained within the PU, and provided no access to the instruction storage as data. 
-Programs needed to be loaded by an operator; the processor could not initialize itself.
-
-In a Harvard architecture, there is no need to make the two memories share characteristics. 
-In particular, the word width, timing, implementation technology, and memory address 
-structure can differ. In some systems, instructions for pre-programmed tasks can be stored 
-in read-only memory while data memory generally requires read-write memory. In some systems, 
-there is much more instruction memory than data memory so instruction addresses are wider 
-than data addresses.
+The CORE-RISCV is based on the Harvard architecture, which is a computer architecture with separate storage and signal pathways for instructions and data. A Harvard architecture machine has distinct code and data address spaces: instruction address zero is not the same as data address zero. Instruction address zero might identify a twenty-four-bit value, while data address zero might indicate an eight-bit byte that is not part of that twenty-four-bit value.
 
 | Core                         | Module description                 |
 | ---------------------------- | ---------------------------------- |
@@ -49,13 +35,12 @@ than data addresses.
 |.......riscv_ram_1r1w_generic | RAM 1RW1 Generic                   |
 |...riscv_du                   | Debug Unit                         |
 
+In a Harvard architecture, there is no need to make the two memories share characteristics. In particular, the word width, timing, implementation technology, and memory address structure can differ. In some systems, instructions for pre-programmed tasks can be stored in read-only memory while data memory generally requires read-write memory. In some systems, there is much more instruction memory than data memory so instruction addresses are wider than data addresses.
+
 
 **INSTRUCTION & DATA CACHE**
 
-A PU cache is a hardware cache used by the PU to reduce the average cost (time or energy) to 
-access instruction/data from the main memory. A cache is a smaller, faster memory, closer to 
-a core, which stores copies of the data from frequently used main memory locations. Most 
-CPUs have different independent caches, including instruction and data caches.
+A PU cache is a hardware cache used by the PU to reduce the average cost (time or energy) to access instruction/data from the main memory. A cache is a smaller, faster memory, closer to a core, which stores copies of the data from frequently used main memory locations. Most CPUs have different independent caches, including instruction and data caches.
 
 | Instruction Memory          | Module description                 |
 | --------------------------- | ---------------------------------- |
@@ -93,13 +78,7 @@ CPUs have different independent caches, including instruction and data caches.
 
 **RISC PIPELINE**
 
-In computer science, instruction pipelining is a technique for implementing instruction-
-level parallelism within a single processor. Pipelining attempts to keep every part of the 
-processor busy with some instruction by dividing incoming instructions into a series of 
-sequential steps performed by different PUs with different parts of instructions processed 
-in parallel. It allows faster CPU throughput than would otherwise be possible at a given 
-clock rate, but may increase latency due to the added overhead of the pipelining process 
-itself.
+In computer science, instruction pipelining is a technique for implementing instruction-level parallelism within a PU. Pipelining attempts to keep every part of the processor busy with some instruction by dividing incoming instructions into a series of sequential steps performed by different PUs with different parts of instructions processed in parallel. It allows faster PU throughput than would otherwise be possible at a given clock rate.
 
 | Typical    | Modified   | Module          |
 | ---------- | ---------- | --------------- |
