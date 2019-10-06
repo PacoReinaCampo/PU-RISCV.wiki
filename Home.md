@@ -1,13 +1,10 @@
-**DEFINITION**
+**PU-RISCV ORGANIZATION**
 
 Processing Unit (PU) is an electronic system within a computer that carries out instructions 
 of a program by performing the basic arithmetic, logic, controlling, and I/O operations 
 specified by instructions. Instruction-level parallelism is a measure of how many 
 instructions in a computer can be executed simultaneously. The PU is contained on a Single 
 Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
-
-
-**PU-RISCV ORGANIZATION**
 
 | Processing Unit              | Module description              |
 | ---------------------------- | ------------------------------- |
@@ -16,6 +13,21 @@ Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 |...riscv_imem_ctrl            | Instruction Memory Access Block |
 |...riscv_dmem_ctrl            | Data Memory Access Block        |
 |...riscv_biu                  | Bus Interface Unit              |
+
+
+**RISCV CORE**
+
+The RISCV core is based on the Harvard architecture is a computer architecture with separate 
+storage and signal pathways for instructions and data. These early machines had data storage 
+entirely contained within the PU, and provided no access to the instruction storage as data. 
+Programs needed to be loaded by an operator; the processor could not initialize itself.
+
+In a Harvard architecture, there is no need to make the two memories share characteristics. 
+In particular, the word width, timing, implementation technology, and memory address 
+structure can differ. In some systems, instructions for pre-programmed tasks can be stored 
+in read-only memory while data memory generally requires read-write memory. In some systems, 
+there is much more instruction memory than data memory so instruction addresses are wider 
+than data addresses.
 
 | Core                         | Module description                 |
 | ---------------------------- | ---------------------------------- |
@@ -36,6 +48,9 @@ Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 |.....riscv_ram_1r1w           | RAM 1RW1                           |
 |.......riscv_ram_1r1w_generic | RAM 1RW1 Generic                   |
 |...riscv_du                   | Debug Unit                         |
+
+
+**INSTRUCTION & DATA CACHE**
 
 A PU cache is a hardware cache used by the PU to reduce the average cost (time or energy) to 
 access instruction/data from the main memory. A cache is a smaller, faster memory, closer to 
