@@ -9,7 +9,7 @@ Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 
 **PU-RISCV ORGANIZATION**
 
-| Core                         | Module description              |
+| Processing Unit              | Module description              |
 | ---------------------------- | ------------------------------- |
 | riscv_pu                     | Processing Unit                 |
 |...riscv_core                 | Core                            |
@@ -36,6 +36,11 @@ Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 |.....riscv_ram_1r1w           | RAM 1RW1                           |
 |.......riscv_ram_1r1w_generic | RAM 1RW1 Generic                   |
 |...riscv_du                   | Debug Unit                         |
+
+A PU cache is a hardware cache used by the PU to reduce the average cost (time or energy) to 
+access instruction/data from the main memory. A cache is a smaller, faster memory, closer to 
+a core, which stores copies of the data from frequently used main memory locations. Most 
+CPUs have different independent caches, including instruction and data caches.
 
 | Instruction Memory          | Module description                 |
 | --------------------------- | ---------------------------------- |
@@ -72,6 +77,14 @@ Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 
 
 **RISC PIPELINE**
+
+In computer science, instruction pipelining is a technique for implementing instruction-
+level parallelism within a single processor. Pipelining attempts to keep every part of the 
+processor busy with some instruction by dividing incoming instructions into a series of 
+sequential steps performed by different PUs with different parts of instructions processed 
+in parallel. It allows faster CPU throughput than would otherwise be possible at a given 
+clock rate, but may increase latency due to the added overhead of the pipelining process 
+itself.
 
 | Typical    | Modified   | Module          |
 | ---------- | ---------- | --------------- |
