@@ -1,4 +1,4 @@
-# PU-RISCV ORGANIZATION
+# PU-RISCV WIKI
 
 Processing Unit (PU) is an electronic system within a computer that carries out instructions of a program by performing the basic arithmetic, logic, controlling, and I/O operations specified by instructions. Instruction-level parallelism is a measure of how many instructions in a computer can be executed simultaneously. The PU is contained on a Single Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
 
@@ -13,6 +13,8 @@ Processing Unit (PU) is an electronic system within a computer that carries out 
 
 
 ## CORE-RISCV
+
+### CORE-RISCV Organization
 
 The CORE-RISCV is based on the Harvard architecture, which is a computer architecture with separate storage and signal pathways for instructions and data. A Harvard architecture machine has distinct code and data address spaces: instruction address zero is not the same as data address zero. Instruction address zero might identify a twenty-four-bit value, while data address zero might indicate an eight-bit byte that is not part of that twenty-four-bit value.
 
