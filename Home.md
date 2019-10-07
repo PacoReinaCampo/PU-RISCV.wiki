@@ -39,6 +39,44 @@ The CORE-RISCV is based on the Harvard architecture, which is a computer archite
 In a Harvard architecture, there is no need to make the two memories share characteristics. In particular, the word width, timing, implementation technology, and memory address structure can differ. In some systems, instructions for pre-programmed tasks can be stored in read-only memory while data memory generally requires read-write memory. In some systems, there is much more instruction memory than data memory so instruction addresses are wider than data addresses.
 
 
+### Instruction INPUTS/OUTPUTS Bus
+
+| Port          |  Size  | Direction | Description        |
+| --------------| ------ | --------- | ------------------ |
+| `ins_stb`     |    1   |   Input   | Strobe             |
+| `ins_stb_ack` |    1   |   Output  | Strobe acknowledge |
+| `ins_d_ack`   |    1   |   Output  | Data acknowledge   |
+| `ins_adri`    | `PLEN` |   Input   | Start address      |
+| `ins_adro`    | `PLEN` |   Output  | Response address   |
+| `ins_size`    |    3   |   Input   | Syze               |
+| `ins_type`    |    3   |   Input   | Type               |
+| `ins_prot`    |    3   |   Input   | Protection         |
+| `ins_lock`    |    1   |   Input   | Locked access      |
+| `ins_d`       | `XLEN` |   Input   | Write data         |
+| `ins_q`       | `XLEN` |   Output  | Read data          |
+| `ins_ack`     |    1   |   Output  | Acknowledge        |
+| `ins_err`     |    1   |   Output  | Error              |
+
+
+### Data INPUTS/OUTPUTS Bus
+
+| Port          |  Size  | Direction | Description        |
+| --------------| ------ | --------- | ------------------ |
+| `dat_stb`     |    1   |   Input   | Strobe             |
+| `dat_stb_ack` |    1   |   Output  | Strobe acknowledge |
+| `dat_d_ack`   |    1   |   Output  | Data acknowledge   |
+| `dat_adri`    | `PLEN` |   Input   | Start address      |
+| `dat_adro`    | `PLEN` |   Output  | Response address   |
+| `dat_size`    |    3   |   Input   | Syze               |
+| `dat_type`    |    3   |   Input   | Type               |
+| `dat_prot`    |    3   |   Input   | Protection         |
+| `dat_lock`    |    1   |   Input   | Locked access      |
+| `dat_d`       | `XLEN` |   Input   | Write data         |
+| `dat_q`       | `XLEN` |   Output  | Read data          |
+| `dat_ack`     |    1   |   Output  | Acknowledge        |
+| `dat_err`     |    1   |   Output  | Error              |
+
+
 ### RISC PIPELINE
 
 In computer science, instruction pipelining is a technique for implementing instruction-level parallelism within a PU. Pipelining attempts to keep every part of the processor busy with some instruction by dividing incoming instructions into a series of sequential steps performed by different PUs with different parts of instructions processed in parallel. It allows faster PU throughput than would otherwise be possible at a given clock rate.
