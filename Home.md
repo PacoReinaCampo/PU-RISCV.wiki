@@ -1,6 +1,8 @@
 # PU-RISCV WIKI
 
-A Processing Unit (PU) is an electronic system within a computer that carries out instructions of a program by performing the basic arithmetic, logic, controlling, and I/O operations specified by instructions. Instruction-level parallelism is a measure of how many instructions in a computer can be executed simultaneously. The PU is contained on a Single Metal Oxide Semiconductor (MOS) Integrated Circuit (IC).
+A Processing Unit (PU) is an electronic system within a computer that carries out instructions of a program by performing the basic arithmetic, logic, controlling, and I/O operations specified by instructions. Instruction-level parallelism is a measure of how many instructions in a computer can be executed simultaneously. The PU is contained on a Single Metal Oxide semiconductor (MOS) Integrated Circuit (IC).
+
+The RISC-V implementation has a 32/64/128 bit Microarchitecture, 6 stages data pipeline and an Instruction Set Architecture based on Reduced Instruction Set Computer. Compatible with AMBA and Wishbone Buses. For Researching and Developing.
 
 | Processing Unit              | Module description               |
 | ---------------------------- | -------------------------------- |
@@ -44,7 +46,7 @@ In a Harvard architecture, there is no need to make the two memories share chara
 ### Instruction INPUTS/OUTPUTS Bus
 
 | Port          |  Size  | Direction | Description        |
-| --------------| ------ | --------- | ------------------ |
+| ------------- | ------ | --------- | ------------------ |
 | `ins_stb`     |    1   |   Input   | Strobe             |
 | `ins_stb_ack` |    1   |   Output  | Strobe acknowledge |
 | `ins_d_ack`   |    1   |   Output  | Data acknowledge   |
@@ -63,7 +65,7 @@ In a Harvard architecture, there is no need to make the two memories share chara
 ### Data INPUTS/OUTPUTS Bus
 
 | Port          |  Size  | Direction | Description        |
-| --------------| ------ | --------- | ------------------ |
+| ------------- | ------ | --------- | ------------------ |
 | `dat_stb`     |    1   |   Input   | Strobe             |
 | `dat_stb_ack` |    1   |   Output  | Strobe acknowledge |
 | `dat_d_ack`   |    1   |   Output  | Data acknowledge   |
@@ -131,7 +133,7 @@ A PU cache is a hardware cache used by the PU to reduce the average cost (time o
 ### Instruction INPUTS/OUTPUTS AMBA3 AHB-Lite Bus
 
 | Port         |  Size  | Direction | Description                                           |
-| -------------| ------ | --------- | ----------------------------------------------------- |
+| ------------ | ------ | --------- | ----------------------------------------------------- |
 | `HRESETn`    |    1   |   Input   | Asynchronous active low reset                         |
 | `HCLK`       |    1   |   Input   | System clock input                                    |
 |              |        |           |                                                       |
@@ -152,7 +154,7 @@ A PU cache is a hardware cache used by the PU to reduce the average cost (time o
 ### Instruction INPUTS/OUTPUTS Wishbone Bus
 
 | Port    |  Size  | Direction | Description                     |
-| --------| ------ | --------- | ------------------------------- |
+| ------- | ------ | --------- | ------------------------------- |
 | `rst`   |    1   |   Input   | Synchronous, active high        |
 | `clk`   |    1   |   Input   | Master clock                    |
 |         |        |           |                                 |
@@ -190,7 +192,7 @@ A PU cache is a hardware cache used by the PU to reduce the average cost (time o
 ### Data INPUTS/OUTPUTS AMBA3 AHB-Lite Bus
 
 | Port         |  Size  | Direction | Description                                           |
-| -------------| ------ | --------- | ----------------------------------------------------- |
+| ------------ | ------ | --------- | ----------------------------------------------------- |
 | `HRESETn`    |    1   |   Input   | Asynchronous active low reset                         |
 | `HCLK`       |    1   |   Input   | System clock input                                    |
 |              |        |           |                                                       |
@@ -211,7 +213,7 @@ A PU cache is a hardware cache used by the PU to reduce the average cost (time o
 ### Data INPUTS/OUTPUTS Wishbone Bus
 
 | Port    |  Size  | Direction | Description                     |
-| --------| ------ | --------- | ------------------------------- |
+| ------- | ------ | --------- | ------------------------------- |
 | `rst`   |    1   |   Input   | Synchronous, active high        |
 | `clk`   |    1   |   Input   | Master clock                    |
 |         |        |           |                                 |
@@ -225,3 +227,43 @@ A PU cache is a hardware cache used by the PU to reduce the average cost (time o
 | `dack`  |    1   |   Output  | Bus cycle acknowledge output    |
 | `derr`  |    1   |   Output  | Bus cycle error output          |
 | `dint`  |    1   |   Output  | Interrupt signal output         |
+
+
+### Parameters
+
+| Parameter             | Type   | Default      |Description                                                      |
+| --------------------- | ------ | ------------ |---------------------------------------------------------------- |
+| JEDEC_BANK            |Integer |0x0A          |JEDEC Bank                                                       |
+| JEDEC_MANUFACTURER_ID |Integer |0x6E          |JEDEC Manufacturer ID                                            |
+| XLEN                  |Integer |64            |Data Path Width                                                  |
+| PLEN                  |Integer |64            |Physical Memory Address Size                                     |
+| PMP_CNT               |Integer |16            |Number of Physical Memory Protection Entries                     |
+| PMA_CNT               |Integer |16            |Number of Physical Menory Attribute Entries                      |
+| HAS_USER              |Integer |1             |User Mode Enable                                                 |
+| HAS_SUPER             |Integer |1             |Supervisor Mode Enable                                           |
+| HAS_HYPER             |Integer |1             |Hypervisor Mode Enable                                           |
+| HAS_RVM               |Integer |1             |"M" Extension Enable                                             |
+| HAS_RVA               |Integer |1             |"A" Extension Enable                                             |
+| HAS_RVC               |Integer |1             |"C" Extension Enable                                             |
+| HAS_BPU               |Integer |1             |Branch Prediction Unit Control Enable                            |
+| IS_RV32E              |Integer |0             |RV32E Base Integer Instruction Set Enable                        |
+| MULT_LATENCY          |Integer |1             |Hardware Multiplier Latency (if "M" Extension enabled)           |
+| ICACHE_SIZE           |Integer |16            |Instruction Cache size in Kbytes                                 |
+| ICACHE_BLOCK_SIZE     |Integer |64            |Instruction Cache block length in bytes                          |
+| ICACHE_WAYS           |Integer |2             |Instruction Cache associativity                                  |
+| ICACHE_REPLACE_ALG    |Integer |0             |Instruction Cache replacement algorithm 0: Random 1: FIFO 2: LRU |
+| DCACHE_SIZE           |Integer |16            |Data Cache size in Kbytes                                        |
+| DCACHE_BLOCK_SIZE     |Integer |64            |Data Cache block length in bytes                                 |
+| DCACHE_WAYS           |Integer |2             |Data Cache associativity                                         |
+| DCACHE_REPLACE_ALG    |Integer |0             |Data Cache replacement algorithm 0: Random 1: FIFO 2: LRU        |
+| HARTID                |Integer |0             |Hart Identifier                                                  |
+| PC_INIT               |Address |h200          |Program Counter Initialisation Vector                            |
+| MNMIVEC_DEFAULT       |Address |PC_INIT-'h004 |Machine Mode Non-Maskable Interrupt vector address               |
+| MTVEC_DEFAULT         |Address |PC_INIT-'h040 |Machine Mode Interrupt vector address                            |
+| HTVEC_DEFAULT         |Address |PC_INIT-'h080 |Hypervisor Mode Interrupt vector address                         |
+| STVEC_DEFAULT         |Address |PC_INIT-'h0C0 |Supervisor Mode Interrupt vector address                         |
+| UTVEC_DEFAULT         |Address |PC_INIT-'h100 |User Mode Interrupt vector address                               |
+| BP_LOCAL_BITS         |Integer |10            |Number of local predictor bits                                   |
+| BP_GLOBAL_BITS        |Integer |2             |Number of global predictor bits                                  |
+| BREAKPOINTS           |Integer |3             |Number of hardware breakpoints                                   |
+| TECHNOLOGY            |String  |GENERIC       |Target Silicon Technology                                        |
