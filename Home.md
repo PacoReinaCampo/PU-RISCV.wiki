@@ -231,8 +231,8 @@ A PU cache is a hardware cache used by the PU to reduce the average cost (time o
 
 ### Parameters
 
-| Parameter               | Type     | Default        |Description                                                      |
-| ----------------------- | -------- | -------------- |---------------------------------------------------------------- |
+| Parameter               | Type     | Default        | Description                                                     |
+| ----------------------- | -------- | -------------- | --------------------------------------------------------------- |
 | `JEDEC_BANK`            |`Integer` |0x0A            |JEDEC Bank                                                       |
 | `JEDEC_MANUFACTURER_ID` |`Integer` |0x6E            |JEDEC Manufacturer ID                                            |
 | `XLEN`                  |`Integer` |64              |Data Path Width                                                  |
@@ -257,7 +257,7 @@ A PU cache is a hardware cache used by the PU to reduce the average cost (time o
 | `DCACHE_WAYS`           |`Integer` |2               |Data Cache associativity                                         |
 | `DCACHE_REPLACE_ALG`    |`Integer` |0               |Data Cache replacement algorithm 0: Random 1: FIFO 2: LRU        |
 | `HARTID`                |`Integer` |0               |Hart Identifier                                                  |
-| `PC_INIT`               |`Address` |'h200           |Program Counter Initialisation Vector                            |
+| `PC_INIT`               |`Address` |`'h200`         |Program Counter Initialisation Vector                            |
 | `MNMIVEC_DEFAULT`       |`Address` |`PC_INIT-'h004` |Machine Mode Non-Maskable Interrupt vector address               |
 | `MTVEC_DEFAULT`         |`Address` |`PC_INIT-'h040` |Machine Mode Interrupt vector address                            |
 | `HTVEC_DEFAULT`         |`Address` |`PC_INIT-'h080` |Hypervisor Mode Interrupt vector address                         |
