@@ -5,12 +5,12 @@
 |FOLDER        |NORMATIVE                    |TECHNOLOGY     |
 |-------------:|:----------------------------|:--------------|
 |requirements  | OMG-2.5.1.                  | UML           |
-|certification | RTCA DO-254                                 |
-|              | IEEE 1735-2014                              |
-|quality       | ISO 9001-2015                               |
+|certification | RTCA DO-254                 |               |
+|              | IEEE 1735-2014              |               |
+|quality       | ISO 9001-2015               |               |
 |doc           | IEEE 1685-2014              | IP-XACT       |
-|software      | RTCA DO-178C                                |
-|src           | RTCA DO-178C                                |
+|software      | RTCA DO-178C                |               |
+|src           | RTCA DO-178C                |               |
 |bench         | IEEE 1076-2019              | VHDL          |
 |              | IEEE 1800-2017              | SystemVerilog |
 |model         | IEEE 1076-2019              | VHDL          |
